@@ -1,0 +1,69 @@
+
+{
+"data": [
+
+            {
+                "id": 1,
+                "parent": null,
+                "icon": "iconfont icon-caidan",
+                "sort": 1,
+                "path": "/role",
+                "name": "角色管理",
+                "title": "角色管理",
+                "is_link": false,
+                "link_url": null,
+                "is_catalog": false,
+                "web_path": "/role",
+                "component": "back/admin/role/index",
+                "component_name": "role",
+                "cache": false,
+                "visible": true,
+                "is_iframe": false,
+                "is_affix": false,
+                "status": true
+            },
+
+        {
+            "id": 2,
+            "parent": null,
+            "icon": "iconfont icon-caidan",
+            "sort": 2,
+            "path": "/user",
+            "name": "用户管理",
+            "title": "用户管理",
+            "is_link": false,
+            "link_url": null,
+            "is_catalog": false,
+            "web_path": "/user",
+            "component": "system/user/index",
+            "component_name": "user",
+            "cache": false,
+            "visible": true,
+            "is_iframe": false,
+            "is_affix": false,
+            "status": true
+        },
+
+            {
+                "id": 3,
+                "parent": null,
+                "icon": "iconfont icon-caidan",
+                "sort": 3,
+                "path": "/predict",
+                "name": "检测结果管理",
+                "title": "检测结果管理",
+                "is_link": false,
+                "link_url": null,
+                "is_catalog": false,
+                "web_path": "/predict",
+                "component": "back/admin/predict/index",
+                "component_name": "predict",
+                "cache": false,
+                "visible": true,
+                "is_iframe": false,
+                "is_affix": false,
+                "status": true
+            }
+        
+     ]
+}

@@ -1,0 +1,58 @@
+@font-face {
+  font-family: "iconfont"; /* Project id 3882322 */ /* 定义字体家族名称，用于后续引用 */
+    /* 项目 ID，可用于标识图标字体来源 */
+  src: url('iconfont.woff2?t=1676892176164') format('woff2'),
+       url('iconfont.woff?t=1676892176164') format('woff'),
+       url('iconfont.ttf?t=1676892176164') format('truetype');
+}
+/* 定义使用 iconfont 字体的通用样式 */
+.iconfont {
+  font-family: "iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+    /* 开启字体平滑渲染，让图标在不同设备上显示更清晰 */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 为每个图标类名指定对应的 Unicode 字符 */
+.icon-xiaoxizhongxin:before {
+  content: "\e665";
+}
+
+.icon-xitongshezhi:before {
+  content: "\e7ba";
+}
+
+.icon-caozuorizhi:before {
+  content: "\e611";
+}
+
+.icon-guanlidenglurizhi:before {
+  content: "\ea45";
+}
+
+.icon-rizhi:before {
+  content: "\e60c";
+}
+
+.icon-system:before {
+  content: "\e684";
+}
+
+.icon-Area:before {
+  content: "\eaa2";
+}
+
+.icon-file:before {
+  content: "\e671";
+}
+
+.icon-dict:before {
+  content: "\e626";
+}
+
+.icon-configure:before {
+  content: "\e733";
+}
+
