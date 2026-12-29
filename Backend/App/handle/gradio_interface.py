@@ -11,6 +11,7 @@ import re # 正则表达式库
 import gradio as gr #Gradio是一个用于构建机器学习模型演示界面的Python库# Gradio库，用于创建Web界面
 import random
 import json # JSON处理库
+from pathlib import Path
 import os# 操作系统接口
 from datetime import datetime
 
@@ -249,16 +250,20 @@ def predict_news(text):
 
     try:
         # 加载模型和停用词
-        # stopwords = load_stopwords("App/handle/stopwords.txt")
-        stopwords = load_stopwords("App/handle/stopwords.txt")
+        model_dir = Path(__file__).resolve().parent
+        bert_path = os.getenv("FND_BERT_MODEL", str(model_dir / "bert-base-chinese"))
+        weights_path = os.getenv(
+            "FND_MODEL_WEIGHTS", str(model_dir / "fake_news_bert_textcnn_model.pth")
+        )
+        stopwords = load_stopwords(model_dir / "stopwords.txt")
         # 初始化模型
-        model = BERT_TextCNN(pretrained_model_name="App/handle/bert-base-chinese", num_classes=2)
+        model = BERT_TextCNN(pretrained_model_name=bert_path, num_classes=2)
         # 加载模型权重
-        model.load_state_dict(torch.load("App/handle/fake_news_bert_textcnn_model.pth", map_location=torch.device('cpu')))
+        model.load_state_dict(torch.load(weights_path, map_location=torch.device('cpu')))
         # 设置为评估模式
         model.eval()
         # 加载分词器
-        tokenizer = BertTokenizer.from_pretrained("App/handle/bert-base-chinese")
+        tokenizer = BertTokenizer.from_pretrained(bert_path)
         # 预处理文本
         processed_text = preprocess_text(text, stopwords)
         # 对文本进行编码

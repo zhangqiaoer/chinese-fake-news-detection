@@ -66,6 +66,8 @@ npm ci
 npm run dev
 ```
 
+可通过 `FND_BERT_MODEL` 与 `FND_MODEL_WEIGHTS` 指定模型和权重路径。默认路径以推理脚本的位置为准。
+
 ## 使用与验证
 
 在 Gradio 文本框输入一段待核验的中文内容，提交后查看预测结果和历史记录。管理界面可配合 Django API 查看和管理预测记录。
