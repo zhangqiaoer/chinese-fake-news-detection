@@ -36,7 +36,6 @@ class CheckUsernameView(APIView):
 # 用户注册视图
 class RegisterView(APIView):
     def post(self, request):
-        print(request.data)# 打印请求数据（调试用）
         serializer = ProfileSerializer(data=request.data) # 创建序列化器实例
         if serializer.is_valid():
             serializer.validated_data['name'] = serializer.validated_data['username']# 设置用户名为姓名
@@ -54,7 +53,6 @@ class RegisterView(APIView):
 # 用户登录视图
 class LoginView(APIView):
     def post(self, request):
-        print(request.data)# 打印请求数据（调试用）
         serializer = UserLoginSerializer(data=request.data)# 创建序列化器实例
         if serializer.is_valid():
             username = serializer.validated_data['username']# 获取用户名
@@ -78,12 +76,9 @@ class LoginView(APIView):
 # 设置密码视图
 class SettingPasswordView(APIView):
     def post(self, request):
-        print(request.data)# 打印请求数据（调试用）
         user = Profile.objects.get(id=request.data['id']) # 获取用户
-        print(request.data['oldPassword']) # 打印旧密码（调试用）
         if check_password(request.data['oldPassword'], user.password): # 验证旧密码
             user.password = make_password(request.data['newPassword']) # 加密新密码
-            print(make_password(request.data['newPassword']))# 打印加密后的密码（调试用）
             user.save() # 保存用户
             return Response({
                 'message': '修改成功',

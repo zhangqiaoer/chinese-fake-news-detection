@@ -18,7 +18,7 @@ from rest_framework import serializers  # 导入序列化器基类
 # """
 class UserLoginSerializer(serializers.Serializer):
     username = serializers.CharField()# 用户名字段
-    password = serializers.CharField()# 密码字段
+    password = serializers.CharField(write_only=True)# 密码仅用于输入
 
     # """
     # 角色序列化器
@@ -45,6 +45,7 @@ class ProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = Profile
         fields = '__all__'
+        extra_kwargs = {'password': {'write_only': True}}
 
     # """
     # 预测结果序列化器
