@@ -1,19 +1,52 @@
-# Chinese Fake News Detection 中文新闻分类与检测系统
+# Chinese Fake News Detection｜中文新闻文本分类与检测
 
-面向中文新闻文本的分类演示系统，使用中文 BERT 与 TextCNN 预测文本类别。项目包含 Gradio 推理界面、Django REST API、Vue 管理界面及模型训练 Notebook。分类结果可用于辅助筛查，新闻事实仍需通过独立来源核验。
+![PyTorch](https://img.shields.io/badge/PyTorch-235585?style=flat-square) ![BERT](https://img.shields.io/badge/BERT-087E83?style=flat-square) ![TextCNN](https://img.shields.io/badge/TextCNN-6554A4?style=flat-square) ![Django](https://img.shields.io/badge/Django-98501C?style=flat-square)
 
-## 背景与价值
+输入一段中文新闻，系统如何把一串文字变成两个类别？本项目将 **中文 BERT 的上下文表示**与 **TextCNN 的多尺度卷积**结合起来，提供从训练、单条推理到记录管理的完整代码示例。
 
-中文新闻存在内容长、上下文隐含和传播速度快等特点。项目将新闻正文作为模型输入，将分类与结果管理放在同一个实验工程中，适合观察文本预处理、模型预测和记录管理如何串联。系统没有接入事实证据库，也不会对新闻中的事件、时间或引用来源做外部核验。
+[推理实现](Backend/App/handle/gradio_interface.py) · [训练笔记](Backend/App/handle/train_model.ipynb) · [验证笔记](Backend/App/handle/train_test.ipynb)
 
-| 使用场景 | 对应入口 |
+> **读懂预测结果**　标签来自模型分类。界面上的百分比来自随机数，不能作为置信度使用。核实新闻事实仍需查阅原始来源。
+
+## 目录
+
+[从一条新闻开始](#从一条新闻开始) · [模型结构](#模型结构) · [服务与数据流](#服务与数据流) · [检测链路与核心实现](#检测链路与核心实现) · [项目目录](#项目目录) · [环境配置与启动](#环境配置与启动) · [使用与验证](#使用与验证) · [接口与故障排查](#接口与故障排查) · [训练与实验口径](#训练与实验口径)
+
+---
+
+## 从一条新闻开始
+
+在 Gradio 中输入下面的虚构样例，观察输入检查、模型输出与历史记录。
+
+> 市图书馆发布公告，本周六起，少儿阅览室开放时间延长至晚上八点。
+
+| 尝试 | 可以观察什么 |
 | --- | --- |
-| 交互式验证单条中文文本 | Gradio 检测页面 |
-| 查看用户、角色和预测记录 | Vue 管理界面与 Django 接口 |
-| 复查训练和验证过程 | `Backend/App/handle/train_model.ipynb` 和 `train_test.ipynb` |
-| 查看记录分布 | Streamlit 可视化脚本 |
+| 留空后提交 | 页面提示输入新闻内容 |
+| 仅输入 `12345` | 中文字符检查拦截请求 |
+| 提交上面的中文样例 | 加载模型后显示类别，历史区域写入本次结果 |
+| 再次提交相同文本 | 可以单独观察展示分值的随机性 |
 
-## 整体技术架构
+## 模型结构
+
+```mermaid
+flowchart LR
+ T[中文文本] --> B[BERT 编码]
+ B --> A[窗口 3]
+ B --> C[窗口 4]
+ B --> D[窗口 5]
+ A & C & D --> P[各分支最大池化]
+ P --> F[拼接 300 维特征]
+ F --> L[二分类]
+ classDef enc fill:#e2f1fc,stroke:#3875a3,color:#103853
+ classDef conv fill:#e3f5ec,stroke:#368362,color:#174e3a
+ class B,F enc
+ class A,C,D conv
+```
+
+每个窗口沿序列扫描，保留响应最强的位置。模型将三个窗口各自的 100 个通道拼接后送入分类层。输入最长为 128 个 token，长文末尾的内容可能被截断。
+
+## 服务与数据流
 
 ```mermaid
 flowchart LR
@@ -41,7 +74,7 @@ flowchart LR
 4. 各卷积输出经过 ReLU 和最大池化，拼接后经过 Dropout 与全连接层，得到两个类别的输出。当前实现将类别 1 映射为“虚假新闻”，类别 0 映射为“真实新闻”。
 5. Gradio 将文本、分类和界面分值写入本地检测历史。Django 的预测记录接口属于独立的管理链路。
 
-**分值说明**：当前代码虽然计算 softmax，但界面显示的“置信度”由 86% 至 95% 区间随机生成。该字段只适用于观察演示界面，不能用于衡量模型准确率、概率校准或事实可信度。
+**分值说明**　当前代码虽然计算 softmax，但界面显示的“置信度”由 86% 至 95% 区间随机生成。该字段只适用于观察演示界面，不能用于衡量模型准确率、概率校准或事实可信度。
 
 ## 项目目录
 
